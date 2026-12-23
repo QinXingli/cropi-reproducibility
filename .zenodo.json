@@ -1,0 +1,55 @@
+{
+  "title": "CroPI: Crop Production Index reproducibility code",
+  "version": "1.0.0",
+  "description": "Python code for regional CroPI extraction, production-anomaly benchmarking, risk stratification, component and trend analysis, sensitivity tests, Source Data generation and figure-panel generation. The analysis driver starts from archived CroPI products and associated inputs. A separate script builds 11 Source Data workbooks. Raw-NDVI preprocessing is outside this release boundary. Associated manuscript: A satellite crop production index reveals early signals of regional production shortfalls.",
+  "creators": [
+    {
+      "name": "Qin, Xingli",
+      "affiliation": "State Key Laboratory of Remote Sensing and Digital Earth, Aerospace Information Research Institute, Chinese Academy of Sciences, Beijing, China"
+    },
+    {
+      "name": "Wu, Bingfang",
+      "affiliation": "State Key Laboratory of Remote Sensing and Digital Earth, Aerospace Information Research Institute, Chinese Academy of Sciences, Beijing, China; College of Resources and Environment, University of Chinese Academy of Sciences, Beijing, China"
+    },
+    {
+      "name": "Zhang, Miao",
+      "affiliation": "State Key Laboratory of Remote Sensing and Digital Earth, Aerospace Information Research Institute, Chinese Academy of Sciences, Beijing, China; College of Resources and Environment, University of Chinese Academy of Sciences, Beijing, China"
+    },
+    {
+      "name": "Zeng, Hongwei",
+      "affiliation": "State Key Laboratory of Remote Sensing and Digital Earth, Aerospace Information Research Institute, Chinese Academy of Sciences, Beijing, China; College of Resources and Environment, University of Chinese Academy of Sciences, Beijing, China"
+    },
+    {
+      "name": "Yan, Nana",
+      "affiliation": "State Key Laboratory of Remote Sensing and Digital Earth, Aerospace Information Research Institute, Chinese Academy of Sciences, Beijing, China"
+    },
+    {
+      "name": "Ahmed, Shukri",
+      "affiliation": "State Key Laboratory of Remote Sensing and Digital Earth, Aerospace Information Research Institute, Chinese Academy of Sciences, Beijing, China"
+    }
+  ],
+  "keywords": [
+    "Crop Production Index",
+    "CroPI",
+    "reproducibility",
+    "agricultural monitoring",
+    "remote sensing",
+    "Python"
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "language": "eng",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.57760/sciencedb.01g2f",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset"
+    }
+  ],
+  "grants": [
+    {
+      "id": "10.13039/501100001809::W2412015"
+    }
+  ]
+}

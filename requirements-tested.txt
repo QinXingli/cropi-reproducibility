@@ -1,0 +1,13 @@
+# Exact versions used for the 2026-12-22 release verification
+# Python 3.10.18
+numpy==2.0.1
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib==3.10.6
+rasterio==1.4.3
+geopandas==1.1.1
+pymupdf==1.28.2
+openpyxl==3.1.5
+tqdm==4.67.1
+pyyaml==6.0.2

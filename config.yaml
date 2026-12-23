@@ -1,0 +1,111 @@
+# CroPI reproducibility package — default configuration
+# All relative paths resolve against the package root (this file's directory).
+# Filename patterns use {year}, {quarter}, {season}, {crop}; crop labels come
+# from crop_labels below.
+
+data:
+  cropi_quarterly:
+    dir: data/cropi_quarterly
+    pattern: "cropi_quarterly_{year}_q{quarter}.tif"
+  cropi_annual:
+    dir: data/cropi_annual
+    pattern: "cropi_annual_{year}_q{quarter}.tif"
+  cropi_annual_selective_q34:
+    dir: data/cropi_annual_selective_q34
+    pattern: "cropi_annual_q34_{year}_q{quarter}.tif"
+  cropi_annual_components:
+    dir: data/cropi_annual_components
+    cropi_pattern: "annual_cropi_{year}_q{quarter}.tif"
+    intensity_pattern: "annual_intensity_{year}_q{quarter}.tif"
+    extent_pattern: "annual_extent_{year}_q{quarter}.tif"
+  ggcp10_production:
+    dir: data/ggcp10_production
+    pattern: "production_{crop}_{year}.tif"
+  ggcp10_harvested_area:
+    dir: data/ggcp10_harvested_area
+    pattern: "harvested_area_{crop}_{year}.tif"
+  production_weighting_snapshots:
+    dir: data/production_weighting_snapshots
+    pattern: "production_weight_{crop}_{year}.tif"
+  seasonal_cultivation_area:
+    dir: data/seasonal_cultivation_area
+    pattern: "cultivation_area_{year}_s{season}.tif"
+  climate_monthly:
+    dir: data/climate
+    pattern: "era5land_gaez_monthly_{year}.csv"
+  hfid: data/hfid/hfid_v1.csv
+  # Derived zone-year VCIx-only CroPI table (upstream indicator archive is
+  # outside the release boundary; this table makes Fig. S1 reproducible).
+  vcix_only_regional: data/derived_inputs/vcix_only_regional.csv
+  event_maps:
+    dir: data/event_maps
+    cropi_q2_pattern: "event_cropi_q2_{year}.tif"
+    pai_pattern: "event_pai_{year}.tif"
+
+crop_labels:
+  maize: maize
+  wheat: wheat
+  rice: rice
+  soybean: soybean
+
+zones:
+  dir: data/zones
+  cropland_mask: cropland_mask.tif
+  natural_earth_land: natural_earth_land.shp
+  scales:
+    gaez:
+      zone_raster: gaez_zone_raster.tif
+      boundaries: gaez_analysis_zones.shp
+      map_boundaries: gaez_map_zones.shp
+      code_field: new_id
+      name_field: new_code
+    country:
+      zone_raster: country_raster.tif
+      boundaries: country_boundaries.shp
+      code_field: adm0_code
+      name_field: adm0_name
+    province:
+      zone_raster: province_raster.tif
+      boundaries: province_boundaries.shp
+      code_field: adm1_code
+      name_field: adm1_name
+
+analysis:
+  years_cropi: [2005, 2025]
+  years_pai: [2005, 2022]
+  years_production: [2000, 2022]
+  weighting_snapshot_years: [2000, 2005, 2010, 2015, 2020]
+  crops: [maize, wheat, rice, soybean]
+  quarters: [1, 2, 3, 4]
+  scales: [gaez, country, province]
+  # The published analysis chain applies no outlier filter to the regional
+  # production sums (verified against the frozen tables); keep method: none.
+  annual_filter: {method: none}
+  quarterly_filter: {method: none}
+  shortfall_threshold: 1.0
+  q1_low_threshold: 0.90
+  suppression_threshold: 0.95
+  suppression_threshold_sensitivity: 0.90
+  dominance_schemes:
+    - {name: "50_50", intensity_gt: 0.5, intensity_lt: 0.5}
+    - {name: "60_40", intensity_gt: 0.6, intensity_lt: 0.4}
+    - {name: "70_30", intensity_gt: 0.7, intensity_lt: 0.3}
+  main_dominance_scheme: "60_40"
+  trend_alpha: 0.1
+  bootstrap_resamples: 1000
+  risk_matrix_bootstrap_seed: 42
+  weather_thresholds: {hot: 0.5, dry: -0.15, cool: -0.3, wet: 0.10}
+  random_seed: 20260920
+
+outputs:
+  dir: outputs
+
+reference_outputs:
+  dir: reference_outputs
+
+figures:
+  dir: outputs/figures
+  source_data: source_data
+  # true: figure scripts read reference_outputs (frozen, shipped).
+  # false: figure scripts read outputs (freshly regenerated).
+  use_reference_outputs: true
